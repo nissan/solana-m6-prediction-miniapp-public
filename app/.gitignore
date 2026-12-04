@@ -1,0 +1,4 @@
+.next/
+cache/
+next-env.d.ts
+*.tsbuildinfo

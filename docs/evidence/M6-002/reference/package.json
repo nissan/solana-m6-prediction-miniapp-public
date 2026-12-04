@@ -1,0 +1,14 @@
+{
+  "name": "pnp-reference-capture",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": { "node": "22.x" },
+  "description": "Run by hand, never in CI: builds instructions with PNP's own SDK so the app's Kit builders can be compared with them.",
+  "dependencies": {
+    "@coral-xyz/anchor": "0.31.1",
+    "@solana/web3.js": "1.99.0",
+    "pnp-core": "0.1.0",
+    "tsx": "4.23.15"
+  }
+}

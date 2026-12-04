@@ -1,0 +1,15 @@
+# This repository pins Node 22 (mise.toml) and refuses anything else.
+engineStrict: true
+# UI SDK is pinned at the registry's newest release on the owner's instruction
+# (D-09). It was a day old when pinned, inside pnpm's hold on young releases.
+minimumReleaseAgeExclude:
+  - '@ui-sdk/core@0.1.0-beta.24'
+  - '@ui-sdk/react@0.1.0-beta.24'
+# UI SDK ships agent skill files and asks to install them. Refused.
+permissions:
+  '@ui-sdk/core':
+    skills: false
+# esbuild (under tsx and Vite) asks to run its install script. Its platform binary
+# comes as an optional package, so the script is not needed. Refused.
+allowBuilds:
+  esbuild: false
