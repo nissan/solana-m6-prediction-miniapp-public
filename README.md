@@ -2,7 +2,7 @@
 
 A web app for Yes/No prediction markets on Solana devnet. It lists markets with their odds, lets a trader take a side from a browser wallet, and lets the winner redeem the payout after the market is settled. It runs on [PNP Exchange](https://docs.pnp.exchange)'s parimutuel program, and every transaction is built with [`@solana/kit`](https://github.com/anza-xyz/kit) from the program's published interface.
 
-This is **Deed #11** of The Solana Deeds, a series of one-day builds on Solana. Devnet only: nothing here moves real money, and nothing here is advice to bet on anything.
+This is **Deed #11** of The Solana Deeds, a series of one-day builds on Solana. Devnet only: nothing here moves real money, and nothing here is advice to bet on anything. It has a [write-up](https://reddi.tech/blog/solana-m6-prediction-miniapp) and a [demo](https://youtu.be/EiM0Io47kfg), a little over six minutes.
 
 ## Run it
 
