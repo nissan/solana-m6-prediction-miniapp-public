@@ -41,7 +41,7 @@ It makes a test collateral mint and opens a market whose settler is a throwaway 
 
 A snapshot of the source at commit `1b752dc7f13098fd329aa0edeb95d4bedbe89aa1` of the private repository it was built in. That commit's hosted checks (tests, build, secret scan) passed. Every source file here is byte-identical to that commit.
 
-Not included: the build journal, the planning records and the evidence pages. Comments that name an outcome (M6-002) or a decision (D-15) refer to those records.
+Not included: the build journal, the planning records and the evidence pages, except the saved output of the devnet run shown in the video (`docs/evidence/M6-002/reproduce.txt`). Comments that name an outcome (M6-002) or a decision (D-15) refer to those records.
 
 ## Limitations
 
