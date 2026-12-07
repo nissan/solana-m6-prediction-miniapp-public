@@ -1,0 +1,77 @@
+$ tsx scripts/devnet.ts reproduce
+RPC https://api.devnet.solana.com, genesis EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG (devnet)
+payer balance before: 0.653939929 SOL (cap for M6-002: 0.1 SOL)
+
+settler 6T2bPoxs1zjLr7v7VJDu9M8ZKWFf1phft1YLQ6BwpuRY
+alice   Gi5z55ZAwjbTFGjD8JEt4rB288GgY3QXXT1migz8uFBe (buys YES)
+bob     9XNLXCsaM9ErZKzDkg9unYVoGFpTcVGpuTTGSbscTZYo (buys NO)
+All three are throwaway keys made for this run; none holds SOL.
+→ create the test collateral mint
+  signature 46oZGWa29gbLFQpt3UgRfnuihyGGVzXy3LHVxpBvXP2b1rcZEcTsWomqdPrJC91SjBUhwZhLsmKD9bMX4n5WzDiR
+  https://explorer.solana.com/tx/46oZGWa29gbLFQpt3UgRfnuihyGGVzXy3LHVxpBvXP2b1rcZEcTsWomqdPrJC91SjBUhwZhLsmKD9bMX4n5WzDiR?cluster=devnet
+  finalized
+  test mint AK9KZtmWVsV7uf3Mj3Xe5zcShrfoTJSjBU91hHqYco1k (6 decimals, mint authority: the payer; not a real stablecoin)
+→ mint 20 test tokens to 3 wallet(s)
+  signature 5oMkGzZQDm14VgG5uggRtsYgE2M6PgDZriAa98t2RGn6ycnUNuivCJ9zkaEkLm22ej6yVVR3eXXcPGyj5nVgCwGi
+  https://explorer.solana.com/tx/5oMkGzZQDm14VgG5uggRtsYgE2M6PgDZriAa98t2RGn6ycnUNuivCJ9zkaEkLm22ej6yVVR3eXXcPGyj5nVgCwGi?cluster=devnet
+  finalized
+→ open the program admin's fee account for the test mint
+  signature 21H6hbRgzdvfMj1LNXtZdBLNcvvkqU1T3MoK8VXKqQnzrGWLHTbfR6NEm9jsSb4RDTDKkWmrDL5rYC947eE3VHq7
+  https://explorer.solana.com/tx/21H6hbRgzdvfMj1LNXtZdBLNcvvkqU1T3MoK8VXKqQnzrGWLHTbfR6NEm9jsSb4RDTDKkWmrDL5rYC947eE3VHq7?cluster=devnet
+  finalized
+→ create market 31, the payer seeding YES with 5
+  signature 5Lc9j2kjmVf7r5UnmYuhE15n4wXMAMGGy6UrMKRsLix89fqrc6c2JDmUTwg7itxFdZJR72ekDUtWqwjnV6uLyvJG
+  https://explorer.solana.com/tx/5Lc9j2kjmVf7r5UnmYuhE15n4wXMAMGGy6UrMKRsLix89fqrc6c2JDmUTwg7itxFdZJR72ekDUtWqwjnV6uLyvJG?cluster=devnet
+  finalized
+  market 31 83Sttjz6xZwshNdYWrYU772Fz4WTrCJZ7iGj1BFY3KY2: open, YES pot 5, NO pot 0, implied YES 100.0%, winner none
+→ alice buys YES with 4
+  signature 2ykpithg1AkZwAqqugPxceK3XKXRiNenhT7B4LhhQ8UaJoskJhuNkX4XtrDaPNdc2TDqfhYGhp12fzzrV7uuVTbE
+  https://explorer.solana.com/tx/2ykpithg1AkZwAqqugPxceK3XKXRiNenhT7B4LhhQ8UaJoskJhuNkX4XtrDaPNdc2TDqfhYGhp12fzzrV7uuVTbE?cluster=devnet
+  finalized
+→ bob buys NO with 6
+  signature 3KMeU3Gz6ctfQqwbZNuz9m1D8PSVznCqjNqugowVWDqiL2nc2UdBg4n4aYoA63NE7h3FHNpPJjacfbL1raRDAvHC
+  https://explorer.solana.com/tx/3KMeU3Gz6ctfQqwbZNuz9m1D8PSVznCqjNqugowVWDqiL2nc2UdBg4n4aYoA63NE7h3FHNpPJjacfbL1raRDAvHC?cluster=devnet
+  finalized
+  market 31 83Sttjz6xZwshNdYWrYU772Fz4WTrCJZ7iGj1BFY3KY2: open, YES pot 9, NO pot 6, implied YES 60.0%, winner none
+  alice holds 4000000 YES units, bob holds 6000000 NO units
+
+Refusals while the market is open (signed simulations; nothing is sent):
+✗ refused, as expected: a buy with a floor of 1,000 tokens for 1 unit of collateral
+  error {"InstructionError":["1",{"Custom":"6007"}]}
+  log   Program log: AnchorError thrown in programs/pnp_protocol_solana/src/instructions/buy_v3_tokens.rs:354. Error Code: Slippage. Error Number: 6007. Error Message: Slippage tolerance exceeded.
+✗ refused, as expected: a redeem before the market is settled
+  error {"InstructionError":["1",{"Custom":"6003"}]}
+  log   Program log: AnchorError thrown in programs/pnp_protocol_solana/src/instructions/settle_redeem_v3.rs:265. Error Code: MarketNotResolved. Error Number: 6003. Error Message: Market not resolved.
+  alice's collateral unchanged after both: true
+→ the settler moves the end time to now
+  signature 3Nomg2sSZuWiTfxLWcuYaPJCCwAbK7gRVz4i3CWAqh74LirKGY1SqqV8dYFpbUemuDuEi8yFb7cntXcZSJGhu8Fg
+  https://explorer.solana.com/tx/3Nomg2sSZuWiTfxLWcuYaPJCCwAbK7gRVz4i3CWAqh74LirKGY1SqqV8dYFpbUemuDuEi8yFb7cntXcZSJGhu8Fg?cluster=devnet
+  finalized
+  market 31 83Sttjz6xZwshNdYWrYU772Fz4WTrCJZ7iGj1BFY3KY2: ended, YES pot 9, NO pot 6, implied YES 60.0%, winner none
+
+Refusal after the end time:
+✗ refused, as expected: a buy after the end time
+  error {"InstructionError":["1",{"Custom":"6000"}]}
+  log   Program log: AnchorError thrown in programs/pnp_protocol_solana/src/instructions/buy_v3_tokens.rs:184. Error Code: MarketEnded. Error Number: 6000. Error Message: Market has ended.
+→ the settler settles the market: YES wins
+  signature 4mgfzLhfVwwN9jvBzaFMgqs5geC7Zqaex1SbmxWmx1Kis3vsyHHY62CUUfR1GXrjtH3Ubi2d563mhAZaPVh87M92
+  https://explorer.solana.com/tx/4mgfzLhfVwwN9jvBzaFMgqs5geC7Zqaex1SbmxWmx1Kis3vsyHHY62CUUfR1GXrjtH3Ubi2d563mhAZaPVh87M92?cluster=devnet
+  finalized
+  market 31 83Sttjz6xZwshNdYWrYU772Fz4WTrCJZ7iGj1BFY3KY2: settled, YES pot 9, NO pot 6, implied YES 60.0%, winner yes
+
+Refusal of the losing side:
+✗ refused, as expected: bob redeems his NO tokens
+  error {"InstructionError":["1",{"Custom":"6004"}]}
+  log   Program log: AnchorError thrown in programs/pnp_protocol_solana/src/instructions/settle_redeem_v3.rs:289. Error Code: NoWinningTokens. Error Number: 6004. Error Message: No winning tokens to redeem.
+→ alice redeems her YES tokens
+  signature 7SeN3L3XXcNBRqMnjw4THbrb9YvBQdUuwRottCvy2BzP96W4NnUSTdQ3CRS2yYituirPBurrrWD6x6MtShbfdmw
+  https://explorer.solana.com/tx/7SeN3L3XXcNBRqMnjw4THbrb9YvBQdUuwRottCvy2BzP96W4NnUSTdQ3CRS2yYituirPBurrrWD6x6MtShbfdmw?cluster=devnet
+  finalized
+  alice's collateral: 16 → 22.533333 (+6.533333)
+  alice's YES units after redeem: 0
+→ close the traders' token accounts, rent back to the payer
+  signature 64RogrCwGUzvkPYJsfwUNA2CK71CEZSTy8CRKpHZQq3zY7e8qtRYzy4xZX6XVMAVRvHGLNNpUtv6NmawoG3ZMcJW
+  https://explorer.solana.com/tx/64RogrCwGUzvkPYJsfwUNA2CK71CEZSTy8CRKpHZQq3zY7e8qtRYzy4xZX6XVMAVRvHGLNNpUtv6NmawoG3ZMcJW?cluster=devnet
+  finalized
+
+payer balance after: 0.645602204 SOL; this run spent 0.008337725 SOL
